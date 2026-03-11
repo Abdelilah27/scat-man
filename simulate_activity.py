@@ -12,8 +12,6 @@ MAX_INTERVAL = 2.0       # Maximum seconds between actions
 pyautogui.FAILSAFE = True
 
 def main():
-    print(f"Starting random activity simulation for {DURATION_SECONDS} seconds.")
-    print("Move mouse to the upper-left corner of the screen to trigger fail-safe and stop early.")
     
     start_time = time.time()
     screen_width, screen_height = pyautogui.size()
@@ -32,22 +30,22 @@ def main():
                 # Move mouse (duration makes it look more human/smooth)
                 move_duration = random.uniform(0.1, 0.5)
                 pyautogui.moveTo(x, y, duration=move_duration)
-                print(f"Moved mouse to ({x}, {y})")
+
             else:
                 # Press a random key
                 key = random.choice(keys)
                 pyautogui.press(key)
-                print(f"Pressed key: {key}")
+
             
             # Wait for a random interval
             time.sleep(random.uniform(MIN_INTERVAL, MAX_INTERVAL))
             
     except pyautogui.FailSafeException:
-        print("\nFail-safe triggered from mouse corner. Exiting.")
+        pass
     except KeyboardInterrupt:
-        print("\nScript stopped by user.")
+        pass
     
-    print("Simulation finished.")
+
 
 if __name__ == "__main__":
     main()
